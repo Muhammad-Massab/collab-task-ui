@@ -7,8 +7,7 @@ import { TaskList } from '@/components/tasks/TaskList';
 import { TaskModal } from '@/components/tasks/TaskModal';
 import { useTasks, useCreateTask, useUpdateTask, useDeleteTask } from '@/hooks/useTasks';
 import { Task, CreateTaskRequest, UpdateTaskRequest } from '@/types';
-import { Button } from '@/components/ui/Button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/Card';
+import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/Card';
 
 export default function DashboardPage() {
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
@@ -180,13 +179,15 @@ export default function DashboardPage() {
           isLoading={createTaskMutation.isPending}
         />
         
-        <TaskModal
-          isOpen={!!editingTask}
-          onClose={closeModal}
-          onSubmit={handleUpdateTask}
-          task={editingTask || undefined}
-          isLoading={updateTaskMutation.isPending}
-        />
+        {editingTask && (
+          <TaskModal
+            isOpen={true}
+            onClose={closeModal}
+            onSubmit={(data) => handleUpdateTask(data as UpdateTaskRequest)}
+            task={editingTask}
+            isLoading={updateTaskMutation.isPending}
+          />
+        )}
       </div>
     </ProtectedRoute>
   );

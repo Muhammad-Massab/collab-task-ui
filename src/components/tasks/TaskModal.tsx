@@ -4,7 +4,7 @@ import { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { Task, TaskStatus, TaskPriority, CreateTaskRequest, UpdateTaskRequest } from '@/types';
+import { Task, TaskStatus, TaskPriority, CreateTaskRequest } from '@/types';
 import { useUsers } from '@/hooks/useUsers';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
@@ -28,7 +28,7 @@ type TaskFormData = z.infer<typeof taskSchema>;
 interface TaskModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onSubmit: (data: CreateTaskRequest | UpdateTaskRequest) => Promise<void>;
+  onSubmit: (data: CreateTaskRequest) => Promise<void>;
   task?: Task;
   isLoading?: boolean;
 }

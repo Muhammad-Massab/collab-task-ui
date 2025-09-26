@@ -49,9 +49,10 @@ export default function LoginPage() {
       
       // Use replace instead of push to prevent back navigation to login
       router.replace('/dashboard');
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error('LoginPage: Login failed:', err);
-      setError(err.response?.data?.message || 'Login failed. Please try again.');
+      const error = err as { response?: { data?: { message?: string } } };
+      setError(error.response?.data?.message || 'Login failed. Please try again.');
     }
   };
 

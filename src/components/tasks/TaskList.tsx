@@ -6,7 +6,7 @@ import { TaskCard } from './TaskCard';
 import { Button } from '@/components/ui/Button';
 import { Select } from '@/components/ui/Select';
 import { Input } from '@/components/ui/Input';
-import { Search, Filter, Plus } from 'lucide-react';
+import { Search, Plus } from 'lucide-react';
 
 interface TaskListProps {
   tasks: Task[];
